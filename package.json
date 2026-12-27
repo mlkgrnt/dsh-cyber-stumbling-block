@@ -1,0 +1,70 @@
+{
+  "name": "dsh-cyber-stumbling-block",
+  "version": "0.2.0",
+  "description": "赛博绊脚石：往 DeepSeek Harness 的严肃工作流里，优雅地放几块好玩的绊脚石。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "test"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "cyber-stumbling-block",
+    "deepseek",
+    "ai-agent",
+    "easter-egg"
+  ],
+  "author": "mlkgrnt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mlkgrnt/dsh-cyber-stumbling-block.git"
+  },
+  "homepage": "https://github.com/mlkgrnt/dsh-cyber-stumbling-block#readme",
+  "bugs": {
+    "url": "https://github.com/mlkgrnt/dsh-cyber-stumbling-block/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "license": "MIT",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.20.1"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+.sandbox/
+.ref/
+*.log
+
+# Local production notes and promotional assets are not part of the public package.
+/施工记录.md
+/宣传视频素材/
+/宣传片口播稿*.md
+
+# Local credentials and build artifacts.
+.env*
+.npmrc
+coverage/
+*.tgz
+.DS_Store
+Thumbs.db
