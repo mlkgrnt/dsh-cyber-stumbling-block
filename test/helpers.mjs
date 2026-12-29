@@ -155,6 +155,13 @@ export function stopTurn(app, agent, turn) {
   app.ctx.emit('agent/turn-stopping', { agent, turn, signal: new AbortController().signal })
 }
 
+export async function stopTurnAsync(app, agent, turn) {
+  const payload = { agent, turn, signal: new AbortController().signal }
+  for (const listener of [...(app.ctx.listeners.get('agent/turn-stopping') ?? [])]) {
+    await listener(payload)
+  }
+}
+
 export function sequenceRandom(values, fallback = 0) {
   let index = 0
   return max => {

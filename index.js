@@ -18,6 +18,8 @@ export function apply(ctx, config = {}) {
     // 仅用于测试注入可控随机源；正常配置里不会有函数字段。
     randomInt: typeof config?.randomInt === 'function' ? config.randomInt : undefined,
     now: typeof config?.now === 'function' ? config.now : undefined,
+    // 同上，仅供测试注入只读版本检查；正常配置里没有这个函数字段。
+    powerShellUpdateCheck: typeof config?.powerShellUpdateCheck === 'function' ? config.powerShellUpdateCheck : undefined,
     logger: ctx.logger,
   })
 
@@ -49,7 +51,7 @@ export function apply(ctx, config = {}) {
       scoped.effect(() => scoped.commands.register({
         name: 'stumble',
         description: '赛博绊脚石控制台：查看状态、开关整蛊，或临时静音本会话。',
-        input: { hint: 'status | on | off | mute | unmute | help' },
+        input: { hint: 'status | elbow | on | off | mute | unmute | help' },
         handler: ({ agent, rawInput }) => controller.runCommand(agent, rawInput),
       }), 'cyber-stumbling-block: /stumble')
     })

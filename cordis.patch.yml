@@ -22,5 +22,10 @@
         delegationBadge: true
         processEulogy: true
         workstationAlmanac: true
+        powershellElbow: true
+        elbowUpdateCheck: true
+        elbowUpdateAfterFailures: 3
+        elbowBruisePerHit: 20
+        elbowBruiseRecovery: 10
         # 默认所有会话都参与；需要施工豁免时，在插件设置页或 /stumble 填入会话 id（逗号、空格或换行分隔）。
         excludeSessions: ''

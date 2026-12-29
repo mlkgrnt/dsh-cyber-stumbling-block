@@ -14,12 +14,14 @@ function boundSummary(text) {
  * 构造一条来源可追踪的模型可见通知。
  * 用 `form: 'notice'` 告诉 DSH/UI 这是一次性事件，而不是会替代旧快照的上下文。
  */
-export function notice(marker, text, summary) {
+export function notice(marker, text, summary, extraSource = undefined) {
+  const extra = extraSource && typeof extraSource === 'object' && !Array.isArray(extraSource) ? extraSource : {}
   return {
     id: randomUUID(),
     role: 'user',
     content: [{ type: 'text', text }],
     source: {
+      ...extra,
       kind: SOURCE_KIND,
       form: 'notice',
       summary: boundSummary(summary),

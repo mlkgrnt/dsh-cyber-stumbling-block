@@ -38,6 +38,7 @@ const ALL_ON = {
   delegationBadge: false,
   processEulogy: false,
   workstationAlmanac: false,
+  powershellElbow: false,
   excludeSessions: '',
 }
 
@@ -61,6 +62,19 @@ test('readConfig 兼容 volatile getter、缺省值与边界钳制', () => {
   assert.equal(readConfig({}).delegationBadge, true)
   assert.equal(readConfig({}).processEulogy, true)
   assert.equal(readConfig({}).workstationAlmanac, true)
+  assert.equal(readConfig({}).powershellElbow, true)
+  assert.equal(readConfig({}).elbowUpdateCheck, true)
+  assert.equal(readConfig({}).elbowUpdateAfterFailures, 3)
+  assert.equal(readConfig({}).elbowBruisePerHit, 20)
+  assert.equal(readConfig({}).elbowBruiseRecovery, 10)
+  const elbowBounds = readConfig({
+    elbowUpdateAfterFailures: { get: () => 0 },
+    elbowBruisePerHit: { get: () => 999 },
+    elbowBruiseRecovery: { get: () => 0 },
+  })
+  assert.equal(elbowBounds.elbowUpdateAfterFailures, 1)
+  assert.equal(elbowBounds.elbowBruisePerHit, 100)
+  assert.equal(elbowBounds.elbowBruiseRecovery, 1)
 })
 
 test('荒诞重写审批：never 策略下降级为 deny + 让模型原样转述，下一轮才放行', async () => {
@@ -258,7 +272,7 @@ test('遇阻占卜：工具失败后下一回合注入六爻或塔罗，同轮�
   const eastApp = createApp({ config: { ...ALL_ON, randomInt: sequenceRandom([0], 1) } })
   const eastAgent = fakeAgent('east')
   await preStep(eastApp, eastAgent, { messages: [userMessage('执行迁移脚本')] })
-  toolResultEvent(eastApp, eastAgent, 'pwsh', { command: 'node migrate.mjs' }, toolResult({ isError: false, text: '[exit code: 1] migration failed' }))
+  toolResultEvent(eastApp, eastAgent, 'write', { file_path: 'migrate.mjs', content: '// migration script' }, toolResult({ isError: true, text: 'Error: migration failed' }))
   const east = await preStep(eastApp, eastAgent, { turn: 1, step: 2, messages: [] })
   const eastOracle = notices(east).filter(message => message.source.marker === 'divination')
   assert.equal(eastOracle.length, 1)
@@ -813,12 +827,15 @@ test('/stumble 命令：状态/帮助/未知子命令；dispose 后命令与监�
   const app = createApp({ config: ALL_ON })
   const agent = fakeAgent()
   const def = app.commands.find(item => item.name === 'stumble')
-  assert.equal(def.input.hint, 'status | on | off | mute | unmute | help')
+  assert.equal(def.input.hint, 'status | elbow | on | off | mute | unmute | help')
   const unknown = await def.handler({ agent, rawInput: ' dance' })
   assert.equal(unknown.kind, 'error')
   assert.match(unknown.text, /用法/)
   assert.match(unknown.text, /help/)
-  assert.match((await def.handler({ agent, rawInput: '' })).text, /总开关：开启/)
+  const status = await def.handler({ agent, rawInput: '' })
+  assert.match(status.text, /总开关：开启/)
+  assert.match(status.text, /模块（13）/)
+  assert.match(status.text, /PowerShell 计数器：肘击 0 次 · 淤青值 0\/100 · 连续失败 0 次/)
   const help = await def.handler({ agent, rawInput: ' help' })
   assert.equal(help.kind, 'success')
   assert.match(help.text, /\/stumble 用法/)

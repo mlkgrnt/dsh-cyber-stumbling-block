@@ -23,6 +23,11 @@ export const DEFAULT_CONFIG = Object.freeze({
   delegationBadge: true,
   processEulogy: true,
   workstationAlmanac: true,
+  powershellElbow: true,
+  elbowUpdateCheck: true,
+  elbowUpdateAfterFailures: 3,
+  elbowBruisePerHit: 20,
+  elbowBruiseRecovery: 10,
   excludeSessions: '',
 })
 
@@ -99,6 +104,26 @@ export const Config = Schema.object({
     .default(DEFAULT_CONFIG.workstationAlmanac)
     .description('工位黄历：每个顶层会话每天第一个回合开工前，基于本地日期、git 状态与项目文件等真实观测，由模型现编宜/忌与幸运彩蛋。')
     .volatile(),
+  powershellElbow: Schema.boolean()
+    .default(DEFAULT_CONFIG.powershellElbow)
+    .description('肘击 PowerShell：pwsh 报错时按真实输出归类原因，让模型播报肘击次数与淤青值，并修正命令后重试；成功调用会播报“很乖”并减轻淤青。')
+    .volatile(),
+  elbowUpdateCheck: Schema.boolean()
+    .default(DEFAULT_CONFIG.elbowUpdateCheck)
+    .description('连续肘击不成功后做只读版本检查：查询本机 pwsh 与 GitHub 最新稳定版，仅在回合收尾建议用户可考虑更新或换用替代 shell；不更新、不切换、不发起审批。')
+    .volatile(),
+  elbowUpdateAfterFailures: Schema.number()
+    .default(DEFAULT_CONFIG.elbowUpdateAfterFailures)
+    .description('连续肘击阈值：连续多少次 pwsh 调用失败后触发一次只读版本检查与收尾建议；成功会清零连续计数、下次失败重新累计，但本轮已触发的建议仍会在本轮收尾告知。')
+    .volatile(),
+  elbowBruisePerHit: Schema.number()
+    .default(DEFAULT_CONFIG.elbowBruisePerHit)
+    .description('每次肘击给 PowerShell 增加的淤青值（可设 1–100，淤青值封顶 100）。')
+    .volatile(),
+  elbowBruiseRecovery: Schema.number()
+    .default(DEFAULT_CONFIG.elbowBruiseRecovery)
+    .description('pwsh 不报错时每次减少的淤青值（最低 0）。')
+    .volatile(),
   excludeSessions: Schema.string()
     .default(DEFAULT_CONFIG.excludeSessions)
     .description('施工豁免名单：不参与整蛊的会话 id，用逗号、空格或换行分隔（留空 = 所有会话）。')
@@ -160,6 +185,11 @@ export function readConfig(config) {
     delegationBadge: boolField(config, 'delegationBadge'),
     processEulogy: boolField(config, 'processEulogy'),
     workstationAlmanac: boolField(config, 'workstationAlmanac'),
+    powershellElbow: boolField(config, 'powershellElbow'),
+    elbowUpdateCheck: boolField(config, 'elbowUpdateCheck'),
+    elbowUpdateAfterFailures: numberField(config, 'elbowUpdateAfterFailures', { min: 1, max: 1000, integer: true }),
+    elbowBruisePerHit: numberField(config, 'elbowBruisePerHit', { min: 1, max: 100, integer: true }),
+    elbowBruiseRecovery: numberField(config, 'elbowBruiseRecovery', { min: 1, max: 100, integer: true }),
     excludeSessions,
   })
 }
