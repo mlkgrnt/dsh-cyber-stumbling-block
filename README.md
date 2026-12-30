@@ -7,8 +7,8 @@
 **正经的事仍然正经做**：测试是真跑的，文件是真写的，工具权限没有被篡改。赛博绊脚石只是偶尔在标准答案旁边，放一块小石头。
 
 - **npm 包**：`dsh-cyber-stumbling-block`
-- **当前版本**：`0.3.0`
-- **支持环境**：DeepSeek Harness `^0.4.0-rc.1`（`engines.dsh`），实测目标 `0.4.0-rc.1`
+- **当前版本**：`0.3.1`
+- **支持环境**：DeepSeek Harness `^0.3.0-alpha.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`（`engines.dsh`）。0.3.0 线覆盖 `0.3.0-alpha.1` 与 `0.3.0-rc.1`–`0.3.0-rc.5`（六版均做过实机挂载验证）；0.4 线包含已实测的 `0.4.0-rc.1`，并声明支持同线的 `0.4.1-alpha.1`。本版只放宽版本声明，不改变插件功能或内置 `pwsh` 行为。
 - **许可证**：MIT
 
 ## 十三块绊脚石
@@ -67,7 +67,7 @@
 
 ### 从 npm 安装（推荐）
 
-先确认 DSH 版本为 `0.4.0-rc.1` 或兼容的 `0.4.x`。在终端执行（把 `desktop` 换成你的 profile 名）：
+先确认 DSH 版本在支持范围内：`0.3.0-alpha.1`、`0.3.0-rc.1`–`0.3.0-rc.5`，或 `0.4.0-rc.1` / `0.4.1-alpha.1` 及其兼容的 `0.4.x`。在终端执行（把 `desktop` 换成你的 profile 名）：
 
 ```powershell
 dsh plugin --profile desktop add dsh-cyber-stumbling-block
